@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tabela de Alunos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 0 8px rgb(18, 110, 231);
+        }
+
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #8c928e;
+        }
+
+        input[type="text"] {
+            width: 60px;
+            padding: 5px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .Nota {
+            font-weight: bold;
+        }
+
+        .aprovado {
+            color: green;
+            font-weight: bold;
+        }
+
+        .reprovado {
+            color: red;
+            font-weight: bold;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Caio Felipe - 2º 1</h1>
+
+    <table id="tabelaNotas">
+        <tr>
+            <th>Matérias</th>
+            <th>Nota 1° Bim</th>
+            <th>Nota 2° Bim</th>
+            <th>Nota 3° Bim</th>
+            <th>Nota 4° Bim</th>
+            <th>Nota Final</th>
+        </tr>
+
+        <tr>
+            <td>Matemática</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td class="Nota"></td>
+        </tr>
+
+        <tr>
+            <td>Português</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td class="Nota"></td>
+        </tr>
+
+        <tr>
+            <td>Geografia</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td class="Nota"></td>
+        </tr>
+
+        <tr>
+            <td>História</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td class="Nota"></td>
+        </tr>
+
+        <tr>
+            <td>Ciências</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td class="Nota"></td>
+        </tr>
+    </table>
+
+    <button onclick="calcularNotas()">Calcular Notas</button>
+
+    <script>
+        function calcularNotas() {
+            const tabela = document.getElementById("tabelaNotas");
+            const linhas = tabela.getElementsByTagName("tr");
+
+            for (let i = 1; i < linhas.length; i++) { 
+                const inputs = linhas[i].getElementsByTagName("input");
+                let soma = 0;
+                let count = 0;
+                let notaInvalida = false;
+
+                for (let input of inputs) {
+                    let valor = parseFloat(input.value);
+
+                    if (isNaN(valor)) {
+                        continue;
+                    }
+
+                    if (valor < 0 || valor > 100) {
+                        alert("⚠️ Nota inválida! Digite um valor entre 0 e 100.");
+                        input.value = "";
+                        notaInvalida = true;
+                        break;
+                    }
+
+                    soma += valor;
+                    count++;
+                }
+
+                const notaFinalCelula = linhas[i].querySelector(".Nota");
+
+                if (notaInvalida) {
+                    notaFinalCelula.textContent = "Nota inválida!";
+                    notaFinalCelula.className = "Nota reprovado";
+                    continue;
+                }
+
+                if (count === 4) {
+                    let media = soma / 4;
+                    if (media >= 60) {
+                        notaFinalCelula.innerHTML = `<span class="aprovado">${media.toFixed(1)} - Aprovado</span>`;
+                    } else {
+                        notaFinalCelula.innerHTML = `<span class="reprovado">${media.toFixed(1)} - Reprovado</span>`;
+                    }
+                } else {
+                    notaFinalCelula.textContent = "Preencha todas as notas";
+                    notaFinalCelula.className = "Nota";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
